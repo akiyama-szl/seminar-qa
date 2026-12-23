@@ -1,0 +1,14 @@
+{
+  "name": "seminar-qa",
+  "version": "1.0.0",
+  "description": "セミナー質問フォーム（QRで質問投稿、会場表示はカード一覧）",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "UNLICENSED"
+}

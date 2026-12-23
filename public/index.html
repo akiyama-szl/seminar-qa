@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>セミナー質問フォーム</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<main class="wrap">
+  <div class="hero">
+    <h1>セミナー質問フォーム</h1>
+    <p>セミナーごとに質問受付URLとQRコードを発行し、会場の画面に質問をカードで表示します。</p>
+  </div>
+
+  <form id="create" class="panel">
+    <div class="field">
+      <label for="title">セミナー名</label>
+      <input id="title" class="input" maxlength="100" placeholder="例：2027年 新春DXセミナー" required>
+    </div>
+    <button class="btn primary" type="submit">URLを発行して会場表示を開く</button>
+    <p class="hint">発行すると主催者用の会場表示ページが開きます。そのページのURLは主催者専用なので、参加者には共有しないでください。</p>
+  </form>
+
+  <section id="mine" class="panel mt" hidden>
+    <h2 class="h2">このブラウザで作成したセミナー</h2>
+    <ul id="mylist" class="mylist"></ul>
+  </section>
+</main>
+<script src="/js/common.js"></script>
+<script src="/js/index.js"></script>
+</body>
+</html>

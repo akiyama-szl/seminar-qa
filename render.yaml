@@ -1,0 +1,18 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec
+# 無料プランは永続ディスクが使えず、再起動のたびにデータが消えるため、有料の最小プランにしています。
+services:
+  - type: web
+    name: seminar-qa
+    runtime: node
+    plan: 0.5c-512mb
+    region: singapore
+    buildCommand: echo "no build step"
+    startCommand: node server.js
+    healthCheckPath: /healthz
+    envVars:
+      - key: DATA_FILE
+        value: /var/data/db.json
+    disk:
+      name: seminar-qa-data
+      mountPath: /var/data
+      sizeGB: 1

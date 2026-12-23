@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>会場表示</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="host">
+<header class="h-head">
+  <span class="conn" id="conn" title="接続状態"></span>
+  <h1 id="title">読み込み中…</h1>
+  <span class="count" id="count"></span>
+  <span class="h-deadline" id="deadline" hidden></span>
+  <button class="btn" id="qrBtn" type="button">QRを大きく表示</button>
+  <button class="btn" id="settingsBtn" type="button">⚙ 設定</button>
+</header>
+
+<div id="error" class="wrap" hidden>
+  <div class="panel closed-box"><strong id="errorTitle"></strong><span id="errorText"></span></div>
+</div>
+
+<main class="h-main" id="main">
+  <section class="grid" id="grid" aria-live="polite"></section>
+  <aside class="qr-side panel">
+    <p class="cta">質問はこちらから</p>
+    <div class="qr" id="qrSmall"></div>
+    <div class="url" id="urlSmall"></div>
+  </aside>
+</main>
+
+<!-- 質問モーダル -->
+<div class="overlay" id="qModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mText">
+    <div class="m-top">
+      <span id="mNo"></span>
+      <span id="mLikes"></span>
+      <span id="mStatus"></span>
+      <span class="spacer"></span>
+      <span id="mPos"></span>
+      <button class="btn ghost" id="mPrev" type="button" aria-label="前の質問">◀</button>
+      <button class="btn ghost" id="mNext" type="button" aria-label="次の質問">▶</button>
+      <button class="btn ghost" id="mClose" type="button" aria-label="閉じる">✕</button>
+    </div>
+    <div class="m-body" id="mText"></div>
+    <div class="m-name" id="mName"></div>
+    <div class="m-actions">
+      <button class="btn small danger" id="mDelete" type="button">削除</button>
+      <span class="spacer"></span>
+      <button class="btn hold" id="mHold" type="button">保留</button>
+      <button class="btn ok" id="mResolve" type="button">解決 ✓</button>
+    </div>
+  </div>
+</div>
+
+<!-- QR 拡大 -->
+<div class="overlay" id="qrModal" hidden>
+  <div class="qr-big">
+    <h2 id="qrTitle"></h2>
+    <div id="qrLarge"></div>
+    <div class="url" id="urlLarge"></div>
+    <p class="hint">クリックまたは Esc で閉じる</p>
+  </div>
+</div>
+
+<!-- 設定 -->
+<div class="drawer" id="drawer" hidden>
+  <div class="d-head">
+    <h2>設定</h2>
+    <button class="btn ghost" id="dClose" type="button" aria-label="閉じる">✕</button>
+  </div>
+  <div class="d-body">
+    <h3>共有リンク</h3>
+    <div class="label">参加者用（QRと同じ）</div>
+    <div class="linkbox">
+      <input class="input" id="pUrl" readonly>
+      <button class="btn small" type="button" data-copy="pUrl">コピー</button>
+    </div>
+    <div class="label">会場表示（主催者専用・参加者に共有しない）</div>
+    <div class="linkbox">
+      <input class="input" id="hUrl" readonly>
+      <button class="btn small" type="button" data-copy="hUrl">コピー</button>
+    </div>
+
+    <h3>セミナー名</h3>
+    <div class="row">
+      <input class="input" id="sTitle" maxlength="100">
+      <button class="btn small" id="sTitleSave" type="button">保存</button>
+    </div>
+
+    <h3>表示</h3>
+    <div class="switch-row">
+      <div><div class="label">いいね!で上位表示</div><div class="desc">参加者がほかの人の質問に いいね! でき、多い順に並びます</div></div>
+      <label class="switch"><input type="checkbox" id="sLikes"><span></span></label>
+    </div>
+    <div class="switch-row">
+      <div><div class="label">ユーザ名を表示</div><div class="desc">オフにすると名前の入力欄も隠れます</div></div>
+      <label class="switch"><input type="checkbox" id="sNames"><span></span></label>
+    </div>
+
+    <h3>質問受付期限</h3>
+    <div class="seg" id="sMode">
+      <button type="button" data-mode="none">期限なし</button>
+      <button type="button" data-mode="countdown">カウントダウン</button>
+      <button type="button" data-mode="datetime">日時指定（JST）</button>
+    </div>
+    <div id="cdBox" hidden>
+      <div class="row">
+        <input class="input" id="cdMin" type="number" min="1" max="1440" step="1">
+        <span>分間</span>
+        <button class="btn primary small" id="cdStart" type="button">開始</button>
+        <button class="btn small" id="cdReset" type="button">リセット</button>
+      </div>
+    </div>
+    <div id="dtBox" hidden>
+      <div class="row">
+        <input class="input" id="dtInput" type="datetime-local">
+        <button class="btn primary small" id="dtSave" type="button">設定</button>
+      </div>
+    </div>
+    <div class="status-line" id="dlStatus"></div>
+
+    <h3>解決済みの質問 <span class="hint" id="resolvedCount"></span></h3>
+    <ul class="resolved-list" id="resolvedList"></ul>
+  </div>
+</div>
+
+<script src="/vendor/qrcode.js"></script>
+<script src="/js/common.js"></script>
+<script src="/js/host.js"></script>
+</body>
+</html>
